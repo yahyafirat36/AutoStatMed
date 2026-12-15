@@ -1,13 +1,13 @@
 # AutoStatMed
 
-Klinik veri dosyası (CSV veya Excel) yükleyip otomatik istatistiksel analiz yapan bir web uygulaması. Normallik testi, iki grup karşılaştırması, korelasyon, ki-kare, ANOVA, sağkalım analizi, tekrarlayan ölçümler ve eğilim skoru gibi analizleri çalıştırır ve sonuçları akademik bir metin olarak özetler.
+A web app that runs automatic statistical analysis on clinical data. Upload a CSV or Excel file and it runs normality tests, two-group comparisons, correlation, chi-square, ANOVA, survival analysis, repeated measures and propensity scoring, then summarises the results as an academic-style paragraph (in Turkish).
 
-## Yapı
+## Structure
 
-- `backend/`: FastAPI ile yazılmış analiz servisi (`api.py`, `StatEngine.py`)
-- `frontend/`: React + Vite arayüzü
+- `backend/`: analysis API built with FastAPI (`api.py`, `StatEngine.py`)
+- `frontend/`: React + Vite interface
 
-## Çalıştırma
+## Getting started
 
 ### Backend
 
@@ -28,8 +28,12 @@ npm install
 npm run dev
 ```
 
-Arayüz, analiz için `http://127.0.0.1:8000/analyze` adresine istek gönderir, bu yüzden önce backend'i başlatın.
+The frontend sends files to `http://127.0.0.1:8000/analyze`, so start the backend first.
 
-## Beklenen sütunlar
+## Expected columns
 
-Analizler sütun adlarına göre çalışır: `Yas`, `Cinsiyet`, `Kan_Basinci`, `Kan_Grubu`, `Iyilesme_Durumu`, `Takip_Suresi`, `Son_Durum`, `Ameliyat_Oncesi`, `Ameliyat_Sonrasi`, `Tedavi_Grubu`, `Kolesterol`. Eksik sütunlara ait analizler atlanır.
+Each analysis runs only when its columns are present: `Yas` (age), `Cinsiyet` (sex), `Kan_Basinci` (blood pressure), `Kan_Grubu` (blood type), `Iyilesme_Durumu` (recovery status), `Takip_Suresi` (follow-up time), `Son_Durum` (outcome), `Ameliyat_Oncesi` / `Ameliyat_Sonrasi` (pre/post surgery score), `Tedavi_Grubu` (treatment group), `Kolesterol` (cholesterol). Analyses whose columns are missing are skipped.
+
+## Tech stack
+
+Python, FastAPI, pandas, SciPy, lifelines, scikit-learn, React, Vite, Recharts
