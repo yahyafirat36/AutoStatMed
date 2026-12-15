@@ -40,7 +40,13 @@ class StatEngine:
         if len(g1) < 2 or len(g2) < 2:
             return None
             
-        normality1 = self.check_normality(value_col)['is_normal']
+        # Normallik her grup için ayrı kontrol edilir; ikisi de normalse parametrik test seçilir
+        def grup_normal_mi(seri):
+            if len(seri) < 3:
+                return False
+            return bool(stats.shapiro(seri)[1] > 0.05)
+
+        normality1 = grup_normal_mi(g1) and grup_normal_mi(g2)
         
         if normality1:
             stat, p = stats.ttest_ind(g1, g2)
