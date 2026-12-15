@@ -138,6 +138,8 @@ async def analyze_file(file: UploadFile = File(...)):
                     "renk": "#16a34a" if results.p_value < 0.05 else "#ca8a04"
                 })
             except: pass
+    elif {'Takip_Suresi', 'Son_Durum', 'Cinsiyet'}.issubset(df.columns):
+         advanced_modules.append({"isim": "3. Sağkalım", "durum": "Eksik", "detay": "lifelines kütüphanesi kurulu değil.", "renk": "#6b7280"})
     else:
          advanced_modules.append({"isim": "3. Sağkalım", "durum": "Eksik", "detay": "Sütunlar yok.", "renk": "#6b7280"})
 
@@ -175,6 +177,8 @@ async def analyze_file(file: UploadFile = File(...)):
                     "renk": "#16a34a"
                 })
              except: pass
+    elif {'Tedavi_Grubu', 'Kolesterol'}.issubset(df.columns):
+        advanced_modules.append({"isim": "5. Eğilim Skoru", "durum": "Eksik", "detay": "scikit-learn kütüphanesi kurulu değil.", "renk": "#6b7280"})
     else:
         advanced_modules.append({"isim": "5. Eğilim Skoru", "durum": "Eksik", "detay": "Sütunlar yok.", "renk": "#6b7280"})
 
